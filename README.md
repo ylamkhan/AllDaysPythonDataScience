@@ -682,7 +682,7 @@ module07/
 
 ## Authors
 
-- **Youssef Lamkhantar** - *Python & Data Science Student* - [YourGithub](https://github.com/ylamkhan)
+- **Youssef Lamkhantar** - *Python & Data Science Student* - [MyGithub](https://github.com/ylamkhan)
 
 ### Acknowledgments
 - **1337 School** - Educational methodology and project structure
