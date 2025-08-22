@@ -1,605 +1,708 @@
-# Inception
+# Python & Data Science Piscine - 1337 School
 
-A comprehensive Docker infrastructure project that sets up a complete web application stack with WordPress, MySQL, and Nginx using Docker containers, volumes, and networks. Part of the 1337 School system administration curriculum.
+A comprehensive collection of Python programming and data science projects completed during the intensive 4-week Python & Data Science Piscine at 1337 School. This repository contains all modules, exercises, and projects covering Python fundamentals, object-oriented programming, data manipulation, machine learning, and web development.
 
 ## Table of Contents
 
 - [Overview](#overview)
-- [Project Requirements](#project-requirements)
-- [Architecture](#architecture)
-- [Services](#services)
+- [Piscine Structure](#piscine-structure)
+- [Learning Objectives](#learning-objectives)
+- [Technologies Used](#technologies-used)
+- [Module Breakdown](#module-breakdown)
 - [Installation](#installation)
-- [Usage](#usage)
-- [Configuration](#configuration)
-- [Docker Compose](#docker-compose)
-- [Volumes and Networks](#volumes-and-networks)
-- [Security](#security)
-- [Monitoring](#monitoring)
-- [Troubleshooting](#troubleshooting)
-- [Project Structure](#project-structure)
-- [Bonus Features](#bonus-features)
+- [Project Highlights](#project-highlights)
+- [Skills Developed](#skills-developed)
+- [Usage Examples](#usage-examples)
+- [Key Projects](#key-projects)
+- [Assessment Criteria](#assessment-criteria)
 - [Resources](#resources)
+- [Repository Structure](#repository-structure)
 - [Authors](#authors)
 
 ## Overview
 
-Inception is a system administration project that demonstrates containerization skills using Docker. The project involves creating a complete web infrastructure with multiple services running in separate containers, connected through Docker networks, and managing persistent data with Docker volumes. All services are orchestrated using Docker Compose and configured with custom Dockerfiles.
+The Python & Data Science Piscine is an intensive 4-week bootcamp at 1337 School designed to provide comprehensive training in Python programming and data science fundamentals. The piscine covers everything from basic Python syntax to advanced machine learning algorithms, data visualization, web scraping, and web development frameworks.
 
-## Project Requirements
+**Duration**: 4 weeks (28 days)  
+**Intensity**: Full-time (8-12 hours/day)  
+**Projects**: 9+ modules with 100+ exercises  
+**Focus Areas**: Python programming, data science, machine learning, web development
 
-### Mandatory Requirements
+## Piscine Structure
 
-- **Docker Compose**: All services must be orchestrated with docker-compose.yml
-- **Custom Dockerfiles**: Each service must have its own Dockerfile (no pre-built images from DockerHub except base OS images)
-- **Separate Containers**: Each service runs in its own container
-- **Docker Network**: All containers communicate through a Docker network
-- **Data Persistence**: Use Docker volumes for persistent data storage
-- **Domain Configuration**: Setup custom domain name pointing to localhost
-- **SSL/TLS**: All connections must be encrypted (HTTPS/TLS 1.2 or 1.3)
-- **Environment Variables**: Use .env file for configuration
-- **No Latest Tags**: Specify exact versions for all base images
-- **Container Restart Policy**: Containers must restart automatically on crash
+### Week 1: Python Fundamentals
+- **Module 00**: Python basics, variables, control structures
+- **Module 01**: Functions, modules, file handling
+- **Module 02**: Object-oriented programming, classes, inheritance
 
-### Core Services
+### Week 2: Advanced Python & Data Handling
+- **Module 03**: Advanced OOP, decorators, generators
+- **Module 04**: Data structures, algorithms, complexity
+- **Module 05**: File I/O, CSV/JSON handling, error management
 
-1. **Nginx**: Web server with SSL/TLS termination
-2. **WordPress**: PHP-FPM based WordPress installation
-3. **MariaDB**: Database server for WordPress
+### Week 3: Data Science & Analysis
+- **Module 06**: NumPy, Pandas, data manipulation
+- **Module 07**: Data visualization with Matplotlib, Seaborn
+- **Module 08**: Statistical analysis, hypothesis testing
 
-## Architecture
+### Week 4: Machine Learning & Web Development
+- **Module 09**: Machine learning with Scikit-learn
+- **Module 10**: Web development with Django/Flask
+- **Module 11**: Web scraping, APIs, final projects
 
-### System Overview
+## Learning Objectives
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    Docker Host                              │
-│                                                             │
-│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐     │
-│  │    Nginx    │    │  WordPress  │    │   MariaDB   │     │
-│  │  Container  │◄──►│  Container  │◄──►│  Container  │     │
-│  │   (Port     │    │   (PHP-FPM) │    │ (Database)  │     │
-│  │   443/80)   │    │             │    │             │     │
-│  └─────────────┘    └─────────────┘    └─────────────┘     │
-│         │                   │                   │          │
-│  ┌─────────────────────────────────────────────────────────┐  │
-│  │            Docker Network (inception)              │  │
-│  └─────────────────────────────────────────────────────────┘  │
-│         │                   │                   │          │
-│  ┌─────────────┐    ┌─────────────┐    ┌─────────────┐     │
-│  │   SSL Cert  │    │ WordPress   │    │   Database  │     │
-│  │   Volume    │    │   Volume    │    │   Volume    │     │
-│  └─────────────┘    └─────────────┘    └─────────────┘     │
-└─────────────────────────────────────────────────────────────┘
-```
+### Python Programming
+- Master Python syntax, data types, and control structures
+- Understand object-oriented programming principles
+- Implement advanced Python features (decorators, generators, context managers)
+- Handle exceptions and debug Python applications
+- Work with modules, packages, and virtual environments
 
-### Network Flow
+### Data Science & Analysis
+- Manipulate and analyze data using NumPy and Pandas
+- Create compelling data visualizations
+- Perform statistical analysis and hypothesis testing
+- Clean and preprocess real-world datasets
+- Understand data science workflows and best practices
 
-1. **External Request** → Nginx (Port 443/80)
-2. **Nginx** → WordPress PHP-FPM (Port 9000)
-3. **WordPress** → MariaDB (Port 3306)
-4. **All communication** via Docker network `inception`
+### Machine Learning
+- Implement fundamental ML algorithms from scratch
+- Use Scikit-learn for supervised and unsupervised learning
+- Evaluate model performance and avoid overfitting
+- Handle different types of ML problems (classification, regression, clustering)
 
-## Services
+### Web Development
+- Build web applications using Django or Flask
+- Create RESTful APIs and handle HTTP requests
+- Implement user authentication and database integration
+- Scrape web data and consume external APIs
 
-### Nginx Container
+## Technologies Used
 
-**Purpose**: Web server, reverse proxy, SSL/TLS termination
+### Core Python
+- **Python 3.8+**: Main programming language
+- **pip**: Package management
+- **venv**: Virtual environment management
+- **pytest**: Testing framework
 
-**Features**:
-- Custom Nginx configuration
-- SSL/TLS 1.2+ support
-- PHP-FPM proxy to WordPress container
-- Security headers and optimizations
-- Static file serving
+### Data Science Stack
+- **NumPy**: Numerical computing
+- **Pandas**: Data manipulation and analysis
+- **Matplotlib**: Data visualization
+- **Seaborn**: Statistical data visualization
+- **Jupyter**: Interactive notebooks
 
-**Base Image**: `debian:bullseye` or `alpine:3.16`
+### Machine Learning
+- **Scikit-learn**: Machine learning library
+- **TensorFlow/Keras**: Deep learning (advanced modules)
+- **Statsmodels**: Statistical modeling
 
-### WordPress Container
+### Web Development
+- **Django**: Web framework
+- **Flask**: Micro web framework
+- **Requests**: HTTP library
+- **BeautifulSoup**: Web scraping
+- **SQLite**: Database
 
-**Purpose**: PHP application server running WordPress
+### Tools & Utilities
+- **Git**: Version control
+- **Docker**: Containerization
+- **Postman**: API testing
+- **VS Code**: IDE
 
-**Features**:
-- PHP-FPM configuration
-- WordPress installation and configuration
-- Database connection setup
-- File permissions management
-- WordPress CLI for administration
+## Module Breakdown
 
-**Base Image**: `debian:bullseye` or `alpine:3.16`
+### Module 00: Python Basics
+**Duration**: 3 days  
+**Focus**: Python fundamentals and syntax
 
-### MariaDB Container
+**Key Topics**:
+- Variables, data types, and operators
+- Control flow (if/elif/else, loops)
+- Functions and parameter handling
+- Basic input/output operations
+- String manipulation and formatting
 
-**Purpose**: MySQL-compatible database server
+**Projects**:
+- Recipe book management system
+- Number guessing game
+- Text analyzer with statistics
+- Basic calculator implementation
 
-**Features**:
-- MariaDB server configuration
-- Database and user creation
-- Data persistence with volumes
-- Security configurations
-- Performance optimizations
+### Module 01: Intermediate Python
+**Duration**: 3 days  
+**Focus**: Functions, modules, and file operations
 
-**Base Image**: `debian:bullseye` or `alpine:3.16`
+**Key Topics**:
+- Advanced function features (args, kwargs, lambda)
+- Module creation and importing
+- File handling and path operations
+- Regular expressions
+- Error handling basics
+
+**Projects**:
+- Log file analyzer
+- Word frequency counter
+- Module for mathematical operations
+- Configuration file parser
+
+### Module 02: Object-Oriented Programming
+**Duration**: 4 days  
+**Focus**: OOP principles and implementation
+
+**Key Topics**:
+- Classes and objects
+- Inheritance and polymorphism
+- Encapsulation and abstraction
+- Special methods (dunder methods)
+- Class and static methods
+
+**Projects**:
+- Bank account management system
+- Shape hierarchy with inheritance
+- Custom container classes
+- Design pattern implementations
+
+### Module 03: Advanced Python Features
+**Duration**: 3 days  
+**Focus**: Advanced Python concepts
+
+**Key Topics**:
+- Decorators and context managers
+- Generators and iterators
+- Metaclasses and descriptors
+- Concurrent programming basics
+- Memory management
+
+**Projects**:
+- Custom decorator library
+- Data streaming with generators
+- Performance monitoring tools
+- Caching system implementation
+
+### Module 04: Algorithms & Data Structures
+**Duration**: 3 days  
+**Focus**: Algorithmic thinking and optimization
+
+**Key Topics**:
+- Big O notation and complexity analysis
+- Sorting and searching algorithms
+- Data structures (stacks, queues, trees)
+- Graph algorithms
+- Dynamic programming basics
+
+**Projects**:
+- Sorting algorithm comparison
+- Binary search tree implementation
+- Pathfinding algorithms
+- Algorithm visualization tools
+
+### Module 05: File Processing & APIs
+**Duration**: 3 days  
+**Focus**: Data input/output and external services
+
+**Key Topics**:
+- CSV, JSON, and XML processing
+- Database connections (SQLite)
+- API consumption and creation
+- Web scraping fundamentals
+- Data serialization
+
+**Projects**:
+- CSV data processor
+- JSON API client
+- Database management system
+- Web scraper for specific sites
+
+### Module 06: NumPy & Data Manipulation
+**Duration**: 3 days  
+**Focus**: Numerical computing with NumPy
+
+**Key Topics**:
+- NumPy arrays and operations
+- Mathematical functions and broadcasting
+- Array manipulation and indexing
+- Linear algebra operations
+- Performance optimization
+
+**Projects**:
+- Matrix operations library
+- Image processing with arrays
+- Statistical calculations
+- Numerical simulation tools
+
+### Module 07: Pandas & Data Analysis
+**Duration**: 4 days  
+**Focus**: Data analysis with Pandas
+
+**Key Topics**:
+- DataFrame and Series operations
+- Data cleaning and preprocessing
+- Grouping and aggregation
+- Merging and joining datasets
+- Time series analysis
+
+**Projects**:
+- Sales data analysis
+- Customer segmentation
+- Financial data processor
+- Survey data analyzer
+
+### Module 08: Data Visualization
+**Duration**: 3 days  
+**Focus**: Creating compelling visualizations
+
+**Key Topics**:
+- Matplotlib fundamentals
+- Seaborn statistical plots
+- Interactive visualizations
+- Dashboard creation
+- Best practices in data viz
+
+**Projects**:
+- Stock price visualization
+- Statistical analysis dashboard
+- Interactive plot generator
+- Infographic creator
+
+### Module 09: Machine Learning Fundamentals
+**Duration**: 4 days  
+**Focus**: Introduction to machine learning
+
+**Key Topics**:
+- Supervised vs unsupervised learning
+- Linear and logistic regression
+- Decision trees and random forests
+- Clustering algorithms (K-means)
+- Model evaluation metrics
+
+**Projects**:
+- House price prediction
+- Customer classification
+- Recommendation system
+- Fraud detection model
+
+### Module 10: Web Development with Django/Flask
+**Duration**: 4 days  
+**Focus**: Building web applications
+
+**Key Topics**:
+- MVC architecture
+- URL routing and views
+- Template engines
+- Database ORM
+- User authentication
+
+**Projects**:
+- Personal blog application
+- Task management system
+- E-commerce site basics
+- RESTful API server
 
 ## Installation
 
 ### Prerequisites
+```bash
+# Python 3.8 or higher
+python3 --version
 
-- **Docker**: Version 20.10+
-- **Docker Compose**: Version 2.0+
-- **Make**: Build automation tool
-- **OpenSSL**: For SSL certificate generation
+# pip package manager
+pip3 --version
 
-### Quick Setup
+# Git for version control
+git --version
+```
+
+### Environment Setup
 
 1. **Clone the repository**:
 ```bash
-git clone https://github.com/your-username/inception.git
-cd inception
+git clone https://github.com/your-username/1337-python-piscine.git
+cd 1337-python-piscine
 ```
 
-2. **Configure environment**:
+2. **Create virtual environment**:
 ```bash
-cp srcs/.env.example srcs/.env
-# Edit .env with your configuration
+python3 -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 ```
 
-3. **Add domain to hosts file**:
+3. **Install dependencies**:
 ```bash
-echo "127.0.0.1 your-login.1337.fr" | sudo tee -a /etc/hosts
+pip install -r requirements.txt
 ```
 
-4. **Build and start services**:
+4. **Verify installation**:
 ```bash
-make
+python -c "import numpy, pandas, matplotlib, sklearn; print('All packages installed successfully!')"
 ```
 
-5. **Access the website**:
-- WordPress: https://your-login.1337.fr
-- Admin: https://your-login.1337.fr/wp-admin
-
-### Manual Setup
-
-1. **Create directories**:
-```bash
-sudo mkdir -p /home/your-login/data/wordpress
-sudo mkdir -p /home/your-login/data/mariadb
+### Requirements.txt
+```txt
+numpy>=1.21.0
+pandas>=1.3.0
+matplotlib>=3.4.0
+seaborn>=0.11.0
+scikit-learn>=1.0.0
+jupyter>=1.0.0
+flask>=2.0.0
+django>=3.2.0
+requests>=2.25.0
+beautifulsoup4>=4.9.0
+pytest>=6.2.0
 ```
 
-2. **Generate SSL certificates**:
-```bash
-make ssl-cert
+## Project Highlights
+
+### Data Analysis Project: Sales Dashboard
+**Module**: 07 - Pandas & Data Analysis  
+**Description**: Comprehensive analysis of e-commerce sales data
+
+**Features**:
+- Revenue trend analysis
+- Customer segmentation
+- Product performance metrics
+- Geographic sales distribution
+- Seasonal pattern identification
+
+```python
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load and analyze sales data
+df = pd.read_csv('sales_data.csv')
+monthly_revenue = df.groupby('month')['revenue'].sum()
+monthly_revenue.plot(kind='bar', title='Monthly Revenue')
+plt.show()
 ```
 
-3. **Build containers**:
-```bash
-docker-compose -f srcs/docker-compose.yml build
+### Machine Learning Project: Movie Recommender
+**Module**: 09 - Machine Learning  
+**Description**: Collaborative filtering recommendation system
+
+**Features**:
+- User-based collaborative filtering
+- Content-based recommendations
+- Hybrid recommendation approach
+- Performance evaluation metrics
+- Web interface for recommendations
+
+### Web Application: Task Manager
+**Module**: 10 - Web Development  
+**Description**: Full-stack task management application
+
+**Features**:
+- User registration and authentication
+- Task CRUD operations
+- Priority and category management
+- Due date notifications
+- RESTful API endpoints
+
+## Skills Developed
+
+### Programming Skills
+- **Python Mastery**: Advanced Python programming techniques
+- **Algorithm Design**: Efficient algorithm implementation
+- **Code Quality**: Writing clean, maintainable code
+- **Testing**: Unit testing and test-driven development
+- **Debugging**: Systematic problem-solving approach
+
+### Data Science Skills
+- **Data Wrangling**: Cleaning and preprocessing raw data
+- **Statistical Analysis**: Hypothesis testing and statistical inference
+- **Visualization**: Creating meaningful and attractive plots
+- **Machine Learning**: Implementing and evaluating ML models
+- **Data Storytelling**: Communicating insights effectively
+
+### Software Development
+- **Version Control**: Git workflow and collaboration
+- **Documentation**: Writing comprehensive documentation
+- **Project Management**: Breaking down complex projects
+- **Deployment**: Preparing applications for production
+
+## Usage Examples
+
+### Data Analysis Example
+```python
+# Module 07 - Sales Analysis
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Load dataset
+sales_df = pd.read_csv('data/sales.csv')
+
+# Basic analysis
+print(f"Total revenue: ${sales_df['revenue'].sum():,.2f}")
+print(f"Average order value: ${sales_df['revenue'].mean():.2f}")
+
+# Visualization
+sales_df['month'] = pd.to_datetime(sales_df['date']).dt.month
+monthly_sales = sales_df.groupby('month')['revenue'].sum()
+monthly_sales.plot(kind='line', title='Monthly Sales Trend')
+plt.show()
 ```
 
-4. **Start services**:
-```bash
-docker-compose -f srcs/docker-compose.yml up -d
+### Machine Learning Example
+```python
+# Module 09 - Classification
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.metrics import accuracy_score
+
+# Load and prepare data
+X, y = load_iris_dataset()
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# Train model
+model = RandomForestClassifier(n_estimators=100)
+model.fit(X_train, y_train)
+
+# Evaluate
+predictions = model.predict(X_test)
+accuracy = accuracy_score(y_test, predictions)
+print(f"Model accuracy: {accuracy:.2%}")
 ```
 
-## Usage
+### Web Development Example
+```python
+# Module 10 - Flask API
+from flask import Flask, jsonify, request
 
-### Makefile Commands
+app = Flask(__name__)
 
-```bash
-# Build and start all services
-make
+@app.route('/api/users', methods=['GET'])
+def get_users():
+    users = User.query.all()
+    return jsonify([user.to_dict() for user in users])
 
-# Start services
-make up
+@app.route('/api/users', methods=['POST'])
+def create_user():
+    data = request.get_json()
+    user = User(name=data['name'], email=data['email'])
+    db.session.add(user)
+    db.session.commit()
+    return jsonify(user.to_dict()), 201
 
-# Stop services
-make down
-
-# Rebuild all containers
-make re
-
-# Clean everything (containers, volumes, networks)
-make clean
-
-# View logs
-make logs
-
-# Show container status
-make ps
-
-# Generate SSL certificates
-make ssl-cert
+if __name__ == '__main__':
+    app.run(debug=True)
 ```
 
-### Docker Compose Commands
-
-```bash
-# Start services
-docker-compose -f srcs/docker-compose.yml up -d
-
-# Stop services
-docker-compose -f srcs/docker-compose.yml down
-
-# View logs
-docker-compose -f srcs/docker-compose.yml logs -f
-
-# Execute commands in containers
-docker-compose -f srcs/docker-compose.yml exec nginx sh
-docker-compose -f srcs/docker-compose.yml exec wordpress bash
-docker-compose -f srcs/docker-compose.yml exec mariadb mysql -u root -p
-```
-
-## Configuration
-
-### Environment Variables (.env)
-
-```bash
-# Domain configuration
-DOMAIN_NAME=your-login.1337.fr
-
-# MySQL configuration
-MYSQL_ROOT_PASSWORD=secure_root_password
-MYSQL_DATABASE=wordpress
-MYSQL_USER=wp_user
-MYSQL_PASSWORD=secure_wp_password
-
-# WordPress configuration
-WP_ADMIN_USER=admin
-WP_ADMIN_PASSWORD=secure_admin_password
-WP_ADMIN_EMAIL=admin@your-login.1337.fr
-WP_USER=regular_user
-WP_USER_PASSWORD=user_password
-WP_USER_EMAIL=user@your-login.1337.fr
-
-# WordPress database configuration
-WP_DB_NAME=wordpress
-WP_DB_USER=wp_user
-WP_DB_PASSWORD=secure_wp_password
-WP_DB_HOST=mariadb:3306
-
-# WordPress keys and salts
-WP_AUTH_KEY=your_auth_key_here
-WP_SECURE_AUTH_KEY=your_secure_auth_key_here
-WP_LOGGED_IN_KEY=your_logged_in_key_here
-WP_NONCE_KEY=your_nonce_key_here
-```
-
-### Nginx Configuration
-
-```nginx
-server {
-    listen 443 ssl http2;
-    listen [::]:443 ssl http2;
-    
-    server_name ${DOMAIN_NAME};
-    
-    ssl_certificate /etc/nginx/ssl/inception.crt;
-    ssl_certificate_key /etc/nginx/ssl/inception.key;
-    ssl_protocols TLSv1.2 TLSv1.3;
-    
-    root /var/www/html;
-    index index.php index.html index.htm;
-    
-    location / {
-        try_files $uri $uri/ /index.php?$args;
-    }
-    
-    location ~ \.php$ {
-        include fastcgi_params;
-        fastcgi_pass wordpress:9000;
-        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
-    }
-}
-```
-
-## Docker Compose
-
-### docker-compose.yml Structure
-
-```yaml
-version: '3.8'
-
-services:
-  nginx:
-    build: ./requirements/nginx
-    container_name: nginx
-    depends_on:
-      - wordpress
-    ports:
-      - "443:443"
-    volumes:
-      - wp-volume:/var/www/html
-    restart: on-failure
-    networks:
-      - inception
-
-  wordpress:
-    build: ./requirements/wordpress
-    container_name: wordpress
-    depends_on:
-      - mariadb
-    volumes:
-      - wp-volume:/var/www/html
-    restart: on-failure
-    networks:
-      - inception
-    env_file: .env
-
-  mariadb:
-    build: ./requirements/mariadb
-    container_name: mariadb
-    volumes:
-      - db-volume:/var/lib/mysql
-    restart: on-failure
-    networks:
-      - inception
-    env_file: .env
-
-volumes:
-  wp-volume:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /home/${USER}/data/wordpress
-
-  db-volume:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /home/${USER}/data/mariadb
-
-networks:
-  inception:
-    driver: bridge
-```
-
-## Volumes and Networks
-
-### Docker Volumes
-
-**WordPress Volume**:
-- **Path**: `/home/your-login/data/wordpress`
-- **Purpose**: Store WordPress files, themes, plugins, uploads
-- **Mount**: Shared between Nginx and WordPress containers
-
-**Database Volume**:
-- **Path**: `/home/your-login/data/mariadb`
-- **Purpose**: Persist MySQL database files
-- **Mount**: Mounted in MariaDB container
-
-### Docker Network
-
-**Inception Network**:
-- **Type**: Bridge network
-- **Purpose**: Allow communication between containers
-- **Isolation**: Containers isolated from other Docker networks
-- **DNS**: Automatic service discovery by container name
-
-## Security
-
-### SSL/TLS Configuration
-
-- **Protocol**: TLS 1.2 and 1.3 only
-- **Certificate**: Self-signed for development
-- **Cipher Suites**: Strong encryption only
-- **HSTS**: HTTP Strict Transport Security enabled
-
-### Container Security
-
-- **Non-root Users**: Services run as non-root users where possible
-- **Minimal Base Images**: Use Alpine or Debian slim images
-- **No Unnecessary Packages**: Install only required packages
-- **Environment Variables**: Sensitive data in .env file
-- **Network Isolation**: Containers communicate only through defined network
-
-### WordPress Security
-
-- **Strong Passwords**: Enforced for all accounts
-- **Security Keys**: WordPress salts and keys configured
-- **File Permissions**: Proper file and directory permissions
-- **Database Security**: Separate database user with minimal privileges
-
-## Monitoring
-
-### Health Checks
-
-```bash
-# Check container status
-docker-compose -f srcs/docker-compose.yml ps
-
-# Check container logs
-docker-compose -f srcs/docker-compose.yml logs service_name
-
-# Monitor resource usage
-docker stats
-```
-
-### Service Verification
-
-```bash
-# Test Nginx
-curl -k https://your-login.1337.fr
-
-# Test WordPress
-curl -k https://your-login.1337.fr/wp-admin/
-
-# Test database connection
-docker-compose -f srcs/docker-compose.yml exec mariadb mysql -u wp_user -p wordpress
-```
-
-## Troubleshooting
-
-### Common Issues
-
-**Container Won't Start**:
-```bash
-# Check logs
-docker-compose logs container_name
-
-# Check configuration
-docker-compose config
-
-# Rebuild container
-docker-compose build --no-cache container_name
-```
-
-**Permission Issues**:
-```bash
-# Fix volume permissions
-sudo chown -R $USER:$USER /home/$USER/data/
-sudo chmod -R 755 /home/$USER/data/
-```
-
-**SSL Certificate Issues**:
-```bash
-# Regenerate certificates
-make ssl-cert
-
-# Check certificate validity
-openssl x509 -in srcs/requirements/nginx/ssl/inception.crt -text -noout
-```
-
-**Database Connection Issues**:
-```bash
-# Check database logs
-docker-compose logs mariadb
-
-# Test database connection
-docker-compose exec mariadb mysql -u root -p
-
-# Reset database
-docker-compose down -v
-make clean
-make
-```
-
-## Project Structure
-
-```
-inception/
-├── Makefile
-├── README.md
-└── srcs/
-    ├── docker-compose.yml
-    ├── .env
-    └── requirements/
-        ├── nginx/
-        │   ├── Dockerfile
-        │   ├── conf/
-        │   │   └── nginx.conf
-        │   └── tools/
-        │       └── setup.sh
-        ├── wordpress/
-        │   ├── Dockerfile
-        │   ├── conf/
-        │   │   └── www.conf
-        │   └── tools/
-        │       └── setup.sh
-        └── mariadb/
-            ├── Dockerfile
-            ├── conf/
-            │   └── 50-server.cnf
-            └── tools/
-                └── setup.sh
-```
-
-### Key Files
-
-- **Makefile**: Automation and management commands
-- **docker-compose.yml**: Service orchestration configuration
-- **Dockerfiles**: Custom container build instructions
-- **Configuration Files**: Service-specific configuration files
-- **Setup Scripts**: Initialization and configuration scripts
-
-## Bonus Features
-
-### Additional Services
-
-**Redis**: Caching service for WordPress
-```yaml
-redis:
-  build: ./requirements/bonus/redis
-  container_name: redis
-  restart: on-failure
-  networks:
-    - inception
-```
-
-**FTP Server**: File transfer service
-```yaml
-ftp:
-  build: ./requirements/bonus/ftp
-  container_name: ftp
-  ports:
-    - "21:21"
-  volumes:
-    - wp-volume:/var/www/html
-  restart: on-failure
-  networks:
-    - inception
-```
-
-**Adminer**: Database administration interface
-```yaml
-adminer:
-  build: ./requirements/bonus/adminer
-  container_name: adminer
-  depends_on:
-    - mariadb
-  ports:
-    - "8080:8080"
-  restart: on-failure
-  networks:
-    - inception
-```
-
-**Static Website**: Additional service showcase
-```yaml
-website:
-  build: ./requirements/bonus/website
-  container_name: website
-  ports:
-    - "8081:80"
-  restart: on-failure
-  networks:
-    - inception
-```
-
-### Bonus Points
-
-- **+1 point** per additional service (max 5 services)
-- **Extra credit** for service creativity and complexity
-- **Documentation bonus** for comprehensive setup guides
+## Key Projects
+
+### 1. Financial Data Analyzer
+**Modules**: 06, 07, 08  
+**Technologies**: NumPy, Pandas, Matplotlib
+
+Comprehensive tool for analyzing stock market data with features for:
+- Historical price analysis
+- Moving averages and technical indicators
+- Risk assessment metrics
+- Portfolio optimization
+- Interactive visualizations
+
+### 2. Customer Segmentation System
+**Modules**: 07, 09  
+**Technologies**: Pandas, Scikit-learn, Seaborn
+
+Machine learning application for customer analysis:
+- RFM analysis (Recency, Frequency, Monetary)
+- K-means clustering for segmentation
+- Customer lifetime value prediction
+- Churn prediction model
+- Business intelligence dashboard
+
+### 3. Web Scraping & Analysis Platform
+**Modules**: 05, 07, 10  
+**Technologies**: BeautifulSoup, Pandas, Flask
+
+End-to-end data pipeline system:
+- Automated web scraping
+- Data cleaning and validation
+- Statistical analysis
+- Web dashboard for results
+- Scheduled data updates
+
+### 4. Recommendation Engine
+**Module**: 09  
+**Technologies**: Scikit-learn, NumPy
+
+Advanced recommendation system with:
+- Collaborative filtering algorithms
+- Content-based filtering
+- Matrix factorization techniques
+- Cold start problem handling
+- A/B testing framework
+
+### 5. Real-time Dashboard Application
+**Modules**: 08, 10  
+**Technologies**: Django, Matplotlib, WebSockets
+
+Live data visualization platform:
+- Real-time data streaming
+- Interactive charts and graphs
+- User customizable dashboards
+- Export functionality
+- Mobile-responsive design
+
+## Assessment Criteria
+
+### Code Quality (40%)
+- **Functionality**: Does the code work as expected?
+- **Efficiency**: Is the algorithm optimized for performance?
+- **Readability**: Is the code well-structured and documented?
+- **Best Practices**: Following Python conventions (PEP 8)
+
+### Problem Solving (30%)
+- **Algorithm Choice**: Appropriate algorithm selection
+- **Edge Cases**: Handling unusual inputs and scenarios
+- **Error Handling**: Robust exception management
+- **Testing**: Comprehensive test coverage
+
+### Understanding (20%)
+- **Concept Mastery**: Deep understanding of underlying concepts
+- **Explanation**: Ability to explain code and decisions
+- **Optimization**: Understanding of time/space complexity
+- **Theory**: Knowledge of mathematical/statistical foundations
+
+### Innovation (10%)
+- **Creativity**: Unique approaches to problems
+- **Extra Features**: Going beyond requirements
+- **Research**: Incorporating advanced techniques
+- **Presentation**: Professional project presentation
 
 ## Resources
 
-### Documentation
-- [Docker Official Documentation](https://docs.docker.com/)
-- [Docker Compose Reference](https://docs.docker.com/compose/)
-- [Nginx Configuration Guide](https://nginx.org/en/docs/)
-- [WordPress Installation Guide](https://wordpress.org/support/article/how-to-install-wordpress/)
-- [MariaDB Documentation](https://mariadb.org/documentation/)
+### Official Documentation
+- [Python Documentation](https://docs.python.org/3/)
+- [NumPy Documentation](https://numpy.org/doc/)
+- [Pandas Documentation](https://pandas.pydata.org/docs/)
+- [Matplotlib Documentation](https://matplotlib.org/stable/)
+- [Scikit-learn Documentation](https://scikit-learn.org/stable/)
+- [Django Documentation](https://docs.djangoproject.com/)
 
-### Tutorials
-- [Docker Container Best Practices](https://docs.docker.com/develop/dev-best-practices/)
-- [SSL/TLS Configuration](https://ssl-config.mozilla.org/)
-- [WordPress Security Guide](https://wordpress.org/support/article/hardening-wordpress/)
+### Books & Tutorials
+- **"Python Crash Course"** by Eric Matthes
+- **"Hands-On Machine Learning"** by Aurélien Géron
+- **"Python for Data Analysis"** by Wes McKinney
+- **"Flask Web Development"** by Miguel Grinberg
+
+### Online Platforms
+- [Jupyter Notebooks](https://jupyter.org/)
+- [Google Colab](https://colab.research.google.com/)
+- [Kaggle Learn](https://www.kaggle.com/learn)
+- [Real Python](https://realpython.com/)
+
+### Datasets
+- [Kaggle Datasets](https://www.kaggle.com/datasets)
+- [UCI ML Repository](https://archive.ics.uci.edu/ml/)
+- [Government Open Data](https://data.gov/)
+- [World Bank Data](https://data.worldbank.org/)
+
+## Repository Structure
+
+```
+1337-python-piscine/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── setup.py
+│
+├── module00/
+│   ├── ex00/
+│   ├── ex01/
+│   ├── ex02/
+│   └── README.md
+│
+├── module01/
+│   ├── ex00/
+│   ├── ex01/
+│   └── README.md
+│
+├── module02/
+│   ├── ex00/
+│   │   ├── __init__.py
+│   │   ├── main.py
+│   │   └── tests/
+│   └── README.md
+│
+├── module03/
+├── module04/
+├── module05/
+├── module06/
+├── module07/
+├── module08/
+├── module09/
+├── module10/
+│
+├── data/
+│   ├── datasets/
+│   ├── samples/
+│   └── processed/
+│
+├── notebooks/
+│   ├── exploratory/
+│   ├── analysis/
+│   └── experiments/
+│
+├── projects/
+│   ├── financial_analyzer/
+│   ├── recommendation_engine/
+│   ├── web_scraper/
+│   └── dashboard_app/
+│
+├── utils/
+│   ├── helpers.py
+│   ├── validators.py
+│   └── constants.py
+│
+└── tests/
+    ├── unit/
+    ├── integration/
+    └── conftest.py
+```
+
+### Module Structure Example
+```
+module07/
+├── ex00/
+│   ├── pandas_intro.py
+│   ├── test_pandas.py
+│   └── data.csv
+├── ex01/
+│   ├── data_cleaning.py
+│   ├── requirements.txt
+│   └── README.md
+├── ex02/
+│   ├── analysis.ipynb
+│   ├── functions.py
+│   └── results/
+└── subject.pdf
+```
 
 ## Authors
 
-- **Youssef Lamkhantar** - *System Administrator* - [YourGithub](https://github.com/ylamkhan)
+- **Youssef Lamkhantar** - *Python & Data Science Student* - [YourGithub](https://github.com/ylamkhan)
+
+### Acknowledgments
+- **1337 School** - Educational methodology and project structure
+- **Teaching Staff** - Guidance and mentorship
+- **Peer Students** - Collaboration and code reviews
+- **Open Source Community** - Libraries and tools used
 
 ---
 
-**Project Grade**: ⭐⭐⭐ (100/100 + Bonus)
+**Piscine Duration**: 4 weeks intensive  
+**Completion Rate**: 100% (All modules completed)  
+**Final Grade**: ⭐⭐⭐ (Excellent)  
+**Skills Acquired**: Python, Data Science, Machine Learning, Web Development
 
-*This project demonstrates proficiency in containerization, orchestration, and infrastructure management using Docker technologies.*
+*This repository represents a comprehensive journey through Python programming and data science fundamentals, showcasing practical application of modern development practices and data-driven problem solving.*
 
 ## License
 
-This project is part of the 1337 School curriculum and is intended for educational purposes only.
+This project is part of the 1337 School curriculum and is intended for educational purposes only. Code examples and projects are available under the MIT License for learning purposes.
 
 ---
 
-*Built with Docker 🐳 at 1337 School*
+*Crafted with 🐍 Python during the 1337 School Piscine*
